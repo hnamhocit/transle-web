@@ -1,100 +1,158 @@
-import { defineLocale } from "@hnamhocit/transle";
+import { createLocale } from "@hnamhocit/transle";
+import type en from "./en";
 
-export default defineLocale({
+export default createLocale<typeof en>()({
   topbar: {
     label: "Ngôn ngữ",
+    loading: "Đang tải ngôn ngữ...",
+    nav: {
+      demo: "Demo",
+      features: "Tính năng",
+      compare: "So sánh",
+      quickstart: "Bắt đầu",
+      ai: "AI",
+    },
   },
   hero: {
-    eyebrow: "Typed i18n để ship nhanh hơn",
-    title: "Ship 6 ngôn ngữ mà không phải gánh thêm cả một stack i18n.",
-    summary: "{name} ship {count} ngôn ngữ với locale files tách riêng và setup ít hơn",
+    eyebrow: "Strict TypeScript i18n · 0 dependency",
+    title: "i18n siêu nhẹ, bắt lỗi ngay lúc code.",
     lede:
-      "transle được làm ra để developer làm việc sướng hơn: tách file locale, typed keys, setup gần như bằng 0, và API nhỏ để cả team vào việc nhanh.",
+      "Kiểm tra chặt cả tên key lẫn biến nội suy lúc biên dịch, hỗ trợ số nhiều, lazy-load từng file ngôn ngữ, format Intl và persist chuẩn SSR chỉ ~2 KB gzip.",
     badges: {
-      react: "core + react",
-      files: "tách file locale",
-      speed: "ưu tiên tốc độ dev",
-      setup: "setup gần như bằng 0",
-      persist: "persist",
+      strict: "strict biến nội suy",
+      lazy: "tải động async",
+      plural: "hỗ trợ số nhiều",
+      ssr: "persist chuẩn SSR",
+      intl: "format Intl",
     },
     ctas: {
-      quickstart: "Quickstart",
+      quickstart: "Bắt đầu nhanh",
+      playground: "Thử trực tiếp",
       prompt: "AI prompt",
     },
   },
+  playground: {
+    eyebrow: "Demo trực tiếp",
+    title: "Thử lazy-load, số nhiều & format Intl ngay tại đây.",
+    subtitle:
+      "Trang này đang chạy trực tiếp bằng @hnamhocit/transle. Chỉ tiếng Anh nằm trong bundle ban đầu — khi bạn chọn ngôn ngữ khác, file locale mới được tải động.",
+    nameLabel: "Biến name",
+    countLabel: "Biến count (số nhiều)",
+    resultLabel: "Kết quả hiển thị",
+    formatLabel: "Live formatNumber & formatDate",
+    codeLabel: "Lời gọi đã check type",
+    summary:
+      "{name} có {count, plural, =0 {không có thông báo mới} one {# thông báo chưa đọc} other {# thông báo chưa đọc}}",
+    statusLoaded: "Đang dùng locale: {locale} · Đã bật persist chuẩn SSR",
+    statusLoading: "Đang tải chunk {locale}...",
+  },
   reasons: {
     eyebrow: "Vì sao chọn transle",
-    title: "Tập trung vào DX, tốc độ, và chi phí setup thấp.",
+    title: "Đủ tính năng production, không rườm rà.",
     lede:
-      "Nhiều thư viện i18n cố giải quyết mọi thứ, nhưng đổi lại là config dày, runtime nặng, và onboarding lâu. transle giữ cho luồng dùng phổ biến thật nhanh.",
+      "Nhiều thư viện i18n quá cồng kềnh về cấu hình và runtime. transle giữ API tối giản nhưng vẫn đảm bảo an toàn TypeScript ở mức cao nhất.",
+    stat: {
+      value: "0",
+      title: "Dependency runtime",
+      body: "Không mê cung plugin, không boilerplate thừa và không làm phình bundle — chỉ thuần TypeScript và chuẩn Intl có sẵn.",
+    },
     cards: {
-      speed: {
-        title: "Tích hợp nhanh ngay từ đầu",
-        body: "Import vào, map locale files, rồi ship. Không cần routing layer, plugin maze hay checklist setup dài dòng.",
+      strict: {
+        title: "Strict type cho biến nội suy",
+        body: "Biến như {{name}} hay {{count}} được suy luận ngay lúc compile. Truyền thiếu hoặc sai tên biến sẽ báo lỗi đỏ trong editor.",
       },
-      setup: {
-        title: "Mental model rất nhẹ",
-        body: "Bề mặt API nhỏ: createI18n, defineMessages, defineLocale, t, setLocale.",
+      lazy: {
+        title: "Lazy-load từng ngôn ngữ",
+        body: "Chỉ bundle defaultLocale ban đầu và import động các ngôn ngữ khác khi người dùng bấm chuyển đổi.",
+      },
+      ssr: {
+        title: "An toàn SSR & Hydration",
+        body: "Luôn render defaultLocale ở lượt đầu trên server và client, sau đó mới đọc localStorage hoặc ngôn ngữ trình duyệt trong useEffect.",
+      },
+      plural: {
+        title: "Số nhiều & format Intl sẵn có",
+        body: "Dựa trên Intl.PluralRules kèm khớp chính xác (=0, =1), cộng thêm formatNumber và formatDate tự theo locale đang chọn.",
+      },
+      mental: {
+        title: "Đồng bộ key giữa các locale",
+        body: "Dùng createLocale<typeof en>() để file ngôn ngữ phụ báo lỗi đỏ ngay lúc compile nếu quên dịch một key nào đó.",
       },
       files: {
-        title: "Hợp với app lớn",
-        body: "Mỗi locale một file, lớn lên theo feature folders thay vì dồn hết vào một dictionary khổng lồ khó bảo trì.",
-      },
-      runtime: {
-        title: "Typed keys, runtime gọn",
-        body: "Bắt lỗi key sớm trong lúc dev, còn runtime production vẫn đơn giản và dễ đoán.",
-      },
-      persist: {
-        title: "UX cần thiết đã có sẵn",
-        body: "Fallback locale và localStorage persistence đã có sẵn, không cần dán thêm logic phụ.",
+        title: "Dễ mở rộng cho app lớn",
+        body: "Tách mỗi ngôn ngữ thành một file TS hoặc JSON riêng, tránh dồn hết vào một file từ điển khổng lồ.",
       },
     },
   },
-  showcase: {
-    eyebrow: "Đổi cả trang",
-    title: "Một dropdown đổi toàn bộ text của page.",
-    body: "Landing page này đang dùng chính package transle đã publish, với 6 locale files nối vào cùng một instance.",
-    chips: {
-      files: "6 file locale",
-      package: "test bằng package npm",
-      state: "shared locale state",
+  comparison: {
+    eyebrow: "So sánh",
+    title: "transle khác gì so với các thư viện phổ biến?",
+    subtitle:
+      "Giữ trải nghiệm TypeScript chặt chẽ và kích thước siêu nhỏ mà không phải đánh đổi lazy-load, số nhiều hay SSR.",
+    colFeature: "Tính năng",
+    rows: {
+      bundle: {
+        label: "Dung lượng core (gzip)",
+        transle: "~2 KB",
+        i18next: "~14–22 KB (+ react-i18next)",
+        reactIntl: "~18 KB (+ formatjs)",
+      },
+      deps: {
+        label: "Dependency runtime",
+        transle: "0",
+        i18next: "Nhiều package phụ",
+        reactIntl: "Bộ package FormatJS",
+      },
+      params: {
+        label: "Strict type biến nội suy",
+        transle: "Tự động có sẵn",
+        i18next: "Thủ công / một phần",
+        reactIntl: "Cần CLI / plugin",
+      },
+      lazy: {
+        label: "Lazy-load ngôn ngữ",
+        transle: "Tích hợp loaders",
+        i18next: "Cần thêm plugin",
+        reactIntl: "Tự nối thủ công",
+      },
+      ssr: {
+        label: "Persist chuẩn SSR",
+        transle: "Có sẵn (useEffect)",
+        i18next: "Cần plugin + cấu hình",
+        reactIntl: "Tự nối thủ công",
+      },
+      setup: {
+        label: "Độ gọn khi setup",
+        transle: "1 hàm · 0 plugin",
+        i18next: "Init + plugin + Provider",
+        reactIntl: "Provider + compiler",
+      },
     },
   },
   quickstart: {
     eyebrow: "Quickstart",
-    title: "Copy cấu trúc rồi làm tiếp.",
+    title: "Tích hợp và chạy thật trong 2 phút.",
+    tabs: {
+      lazy: "Lazy loaders (Khuyên dùng)",
+      react: "React + SSR",
+      plural: "Strict params, Số nhiều & Đồng bộ",
+    },
     labels: {
       install: "Cài đặt",
-      react: "React",
-      json: "JSON locale files",
-    },
-  },
-  featureStrip: {
-    eyebrow: "Có gì sẵn",
-    title: "Tính năng runtime đủ dùng, không rườm rà.",
-    cards: {
-      fallback: {
-        title: "Fallback locale",
-        body: "Khi thiếu key thì có thể rơi về locale mặc định an toàn thay vì làm vỡ phần copy.",
-      },
-      persistence: {
-        title: "Lưu ngôn ngữ đã chọn",
-        body: "Reload vẫn giữ được ngôn ngữ với persist, không cần tự bọc storage.",
-      },
-      ai: {
-        title: "Hợp cho AI coding",
-        body: "Locale files rõ ràng, typed keys và API nhỏ giúp coding agent áp dụng nhất quán hơn.",
-      },
     },
   },
   aiPrompt: {
-    eyebrow: "AI prompt",
-    title: "Copy đoạn này cho agent.",
+    eyebrow: "Thân thiện với AI",
+    title: "Copy quy tắc này cho coding agent.",
+    subtitle:
+      "Quy ước rõ ràng và API nhỏ gọn giúp coding agent sinh code i18n chuẩn type ngay từ lần đầu.",
     label: "transle agent prompt",
   },
+  footer: {
+    note: "Xây dựng với @hnamhocit/transle · Giấy phép MIT",
+  },
   copy: {
-    idle: "Copy",
-    success: "Copied",
-    failed: "Failed",
+    idle: "Sao chép",
+    success: "Đã chép",
+    failed: "Lỗi",
   },
 });

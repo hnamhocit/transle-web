@@ -1,100 +1,158 @@
-import { defineLocale } from "@hnamhocit/transle";
+import { createLocale } from "@hnamhocit/transle";
+import type en from "./en";
 
-export default defineLocale({
+export default createLocale<typeof en>()({
   topbar: {
     label: "言語",
+    loading: "言語を読み込み中...",
+    nav: {
+      demo: "デモ",
+      features: "機能",
+      compare: "比較",
+      quickstart: "導入",
+      ai: "AI",
+    },
   },
   hero: {
-    eyebrow: "より速く出せる typed i18n",
-    title: "重い i18n スタックなしで 6 言語を公開。",
-    summary: "{name} は分割 locale files で {count} 言語を少ない setup で出せます",
+    eyebrow: "Strict TypeScript i18n · 依存ゼロ",
+    title: "実行前にバグを防ぐ、超軽量な型付き i18n。",
     lede:
-      "transle は developer experience を優先します。locale ファイル分割、型付きキー、ほぼゼロ設定、小さく覚えやすい API です。",
+      "コンパイル時のキー・変数チェック、複数形処理、非同期ローダー、Intl フォーマッター、SSR 安全な persist を ~2 KB gzip で提供します。",
     badges: {
-      react: "core + react",
-      files: "分割 locale files",
-      speed: "dev speed first",
-      setup: "zero-cost setup",
-      persist: "persist",
+      strict: "厳密な変数型",
+      lazy: "非同期ローダー",
+      plural: "複数形サポート",
+      ssr: "SSR 安全 persist",
+      intl: "Intl フォーマッター",
     },
     ctas: {
-      quickstart: "Quickstart",
-      prompt: "AI prompt",
+      quickstart: "はじめる",
+      playground: "ライブデモ",
+      prompt: "AI プロンプト",
     },
+  },
+  playground: {
+    eyebrow: "ライブデモ",
+    title: "遅延読み込み・複数形・Intl フォーマットを体験。",
+    subtitle:
+      "このページ自体が @hnamhocit/transle で動いています。初期バンドルには英語のみを含め、言語切替時に各 locale チャンクを動的読み込みします。",
+    nameLabel: "name パラメータ",
+    countLabel: "count パラメータ (複数形)",
+    resultLabel: "出力結果",
+    formatLabel: "ライブ formatNumber & formatDate",
+    codeLabel: "型チェック済み呼び出し",
+    summary:
+      "{name} さんの未読通知は {count, plural, =0 {ありません} other {# 件です}}",
+    statusLoaded: "現在の locale: {locale} · SSR 安全 persist 有効",
+    statusLoading: "{locale} チャンクを読み込み中...",
   },
   reasons: {
-    eyebrow: "transle を選ぶ理由",
-    title: "DX、実装速度、低コスト setup を重視。",
+    eyebrow: "選ばれる理由",
+    title: "本番に必要な機能だけを、軽快に。",
     lede:
-      "一般的な i18n は多機能ですが、その代わりに設定、runtime の重さ、チームの学習コストが増えます。transle は日常的な実装フローを速くします。",
+      "一般的な i18n スタックは設定とランタイムが重くなりがちです。transle は API を小さく保ちながら厳格な TypeScript の安全性を届けます。",
+    stat: {
+      value: "0",
+      title: "ランタイム依存",
+      body: "プラグインの迷宮も巨大な設定も不要。純粋な TypeScript と標準 Intl API だけで動作します。",
+    },
     cards: {
-      speed: {
-        title: "初日から導入が速い",
-        body: "import して locale files をつなげばすぐ使えます。routing layer や巨大な初期設定は不要です。",
+      strict: {
+        title: "厳密な補間パラメータ型",
+        body: "{{name}} や {{count}} をコンパイル時に自動抽出。指定漏れや型違いをエディタ上で即座に検知します。",
       },
-      setup: {
-        title: "小さい mental model",
-        body: "API は createI18n, defineMessages, defineLocale, t, setLocale に絞られています。",
+      lazy: {
+        title: "非同期 lazy ローダー",
+        body: "defaultLocale のみを初期バンドルに含め、他の言語は切り替え時に動的 import できます。",
+      },
+      ssr: {
+        title: "SSR・ハイドレーション安全",
+        body: "サーバーと初回ハイドレーションでは常に defaultLocale を描画し、useEffect で安全に localStorage やブラウザ言語を復元します。",
+      },
+      plural: {
+        title: "複数形 & Intl フォーマット内蔵",
+        body: "Intl.PluralRules と完全一致 (=0, =1) に加え、アクティブ言語に連動する formatNumber と formatDate を備えています。",
+      },
+      mental: {
+        title: "言語間のキー整合性チェック",
+        body: "createLocale<typeof en>() により、他言語ファイルで翻訳キーが欠けていればコンパイル時に即座にエラーになります。",
       },
       files: {
-        title: "大きいアプリでも保守しやすい",
-        body: "言語ごとに 1 ファイルで管理し、巨大な 1 ファイル辞書にしなくて済みます。",
-      },
-      runtime: {
-        title: "typed keys と軽い runtime",
-        body: "キーのミスを開発中に見つけつつ、本番 runtime は小さく保てます。",
-      },
-      persist: {
-        title: "実用的な UX が最初からある",
-        body: "fallback locale と localStorage persist が最初から入っています。",
+        title: "大規模アプリでも整理しやすい",
+        body: "言語ごとに TS または JSON ファイルを分割管理でき、巨大な単一辞書を防ぎます。",
       },
     },
   },
-  showcase: {
-    eyebrow: "ページ全体を切り替え",
-    title: "1つのドロップダウンでページ全体が変わる。",
-    body: "この landing page は公開済み transle パッケージを使い、6 つの locale files を 1 つの instance に接続しています。",
-    chips: {
-      files: "6 locale files",
-      package: "npm package test",
-      state: "shared locale state",
+  comparison: {
+    eyebrow: "比較",
+    title: "定番の i18n スタックとの違い。",
+    subtitle:
+      "遅延読み込み・複数形・SSR への対応を備えながら、超軽量バンドルと厳密な型チェックを両立します。",
+    colFeature: "項目",
+    rows: {
+      bundle: {
+        label: "コアサイズ (gzip)",
+        transle: "~2 KB",
+        i18next: "~14–22 KB (+ react-i18next)",
+        reactIntl: "~18 KB (+ formatjs)",
+      },
+      deps: {
+        label: "ランタイム依存",
+        transle: "0",
+        i18next: "複数パッケージ",
+        reactIntl: "FormatJS パッケージ群",
+      },
+      params: {
+        label: "厳密な変数型チェック",
+        transle: "自動内蔵",
+        i18next: "手動 / 部分的",
+        reactIntl: "CLI / プラグイン必要",
+      },
+      lazy: {
+        label: "非同期ローダー",
+        transle: "loaders 内蔵",
+        i18next: "プラグイン必要",
+        reactIntl: "手動実装",
+      },
+      ssr: {
+        label: "SSR 安全 persist",
+        transle: "内蔵 (useEffect)",
+        i18next: "追加プラグイン + 設定",
+        reactIntl: "手動実装",
+      },
+      setup: {
+        label: "セットアップ量",
+        transle: "関数1つ · プラグイン0",
+        i18next: "Init + プラグイン + Provider",
+        reactIntl: "Provider + コンパイラ",
+      },
     },
   },
   quickstart: {
     eyebrow: "Quickstart",
-    title: "構成をそのまま持っていけます。",
-    labels: {
-      install: "Install",
-      react: "React",
-      json: "JSON locale files",
+    title: "2分で導入してリリース。",
+    tabs: {
+      lazy: "Lazy ローダー (推奨)",
+      react: "React + SSR",
+      plural: "Strict params・複数形・整合性",
     },
-  },
-  featureStrip: {
-    eyebrow: "含まれているもの",
-    title: "儀式ではなく、実用的な runtime 機能。",
-    cards: {
-      fallback: {
-        title: "Fallback locale",
-        body: "キーが欠けても安全な default locale に戻せます。",
-      },
-      persistence: {
-        title: "Locale persistence",
-        body: "persist で再読み込み後も言語選択を維持できます。",
-      },
-      ai: {
-        title: "AI 向けの扱いやすい構成",
-        body: "分かりやすい locale files、typed keys、小さい API で coding agent も安定しやすいです。",
-      },
+    labels: {
+      install: "インストール",
     },
   },
   aiPrompt: {
-    eyebrow: "AI prompt",
-    title: "agent 用にこれをコピー。",
+    eyebrow: "AI フレンドリー",
+    title: "コーディングエージェント用のルール。",
+    subtitle:
+      "小さく一貫した規約により、AI エージェントも最初から型安全な i18n コードを書けます。",
     label: "transle agent prompt",
   },
+  footer: {
+    note: "@hnamhocit/transle で構築 · MIT ライセンス",
+  },
   copy: {
-    idle: "Copy",
-    success: "Copied",
-    failed: "Failed",
+    idle: "コピー",
+    success: "コピー完了",
+    failed: "失敗",
   },
 });

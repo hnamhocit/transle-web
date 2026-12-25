@@ -1,100 +1,158 @@
-import { defineLocale } from "@hnamhocit/transle";
+import { createLocale } from "@hnamhocit/transle";
+import type en from "./en";
 
-export default defineLocale({
+export default createLocale<typeof en>()({
   topbar: {
     label: "Langue",
+    loading: "Chargement...",
+    nav: {
+      demo: "Démo",
+      features: "Fonctions",
+      compare: "Comparer",
+      quickstart: "Démarrer",
+      ai: "IA",
+    },
   },
   hero: {
-    eyebrow: "Un i18n type pour livrer plus vite",
-    title: "Livrez 6 langues sans embarquer une pile i18n lourde.",
-    summary: "{name} livre {count} langues avec des fichiers separes et moins de setup",
+    eyebrow: "i18n TypeScript strict · Zéro dépendance",
+    title: "Un i18n typé minuscule qui attrape les bugs avant le runtime.",
     lede:
-      "transle met l'accent sur l'expérience développeur : fichiers de locale séparés, clés typées, configuration minimale et une API minuscule.",
+      "Clés et variables vérifiées à la compilation, pluralisation, chargement asynchrone, formateurs Intl et persistance sûre en SSR dans ~2 Ko gzip.",
     badges: {
-      react: "core + react",
-      files: "fichiers de locale separes",
-      speed: "priorite a la vitesse dev",
-      setup: "setup quasi nul",
-      persist: "persist",
+      strict: "params stricts",
+      lazy: "chargeurs async",
+      plural: "pluralisation",
+      ssr: "persist sûr SSR",
+      intl: "formateurs Intl",
     },
     ctas: {
-      quickstart: "Quickstart",
-      prompt: "AI prompt",
+      quickstart: "Démarrer",
+      playground: "Essayer la démo",
+      prompt: "Prompt IA",
     },
+  },
+  playground: {
+    eyebrow: "Démo interactive",
+    title: "Testez le chargement à la demande, le pluriel et Intl.",
+    subtitle:
+      "Cette page utilise directement @hnamhocit/transle. Seul l'anglais est dans le bundle initial — chaque autre langue est chargée dynamiquement au clic.",
+    nameLabel: "Paramètre name",
+    countLabel: "Paramètre count (pluriel)",
+    resultLabel: "Rendu en direct",
+    formatLabel: "formatNumber & formatDate en direct",
+    codeLabel: "Appel vérifié par TypeScript",
+    summary:
+      "{name} a {count, plural, =0 {aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
+    statusLoaded: "Locale active : {locale} · Persistance SSR active",
+    statusLoading: "Chargement du chunk {locale}...",
   },
   reasons: {
-    eyebrow: "Pourquoi choisir transle",
-    title: "Pense pour le DX, la vitesse, et un setup leger.",
+    eyebrow: "Pourquoi transle",
+    title: "L'essentiel en production, sans la lourdeur.",
     lede:
-      "Les stacks i18n classiques veulent tout résoudre, mais vous font payer en configuration, poids runtime et temps d'onboarding.",
+      "La plupart des stacks i18n sacrifient l'expérience développeur au profit de configurations lourdes. transle garde l'API minuscule et strictement typée.",
+    stat: {
+      value: "0",
+      title: "Dépendance runtime",
+      body: "Aucun labyrinthe de plugins ni boilerplate inutile — uniquement du TypeScript pur et les API Intl standard.",
+    },
     cards: {
-      speed: {
-        title: "Intégration rapide",
-        body: "Importez, mappez les fichiers de locale, puis livrez. Pas de couche de routing ni de checklist géante.",
+      strict: {
+        title: "Paramètres d'interpolation stricts",
+        body: "Les variables comme {{name}} et {{count}} sont extraites à la compilation. Un paramètre manquant déclenche immédiatement une erreur.",
       },
-      setup: {
-        title: "Modèle mental simple",
-        body: "Une petite API : createI18n, defineMessages, defineLocale, t, setLocale.",
+      lazy: {
+        title: "Chargement asynchrone",
+        body: "Incluez uniquement defaultLocale au démarrage et importez dynamiquement les autres langues à la demande.",
+      },
+      ssr: {
+        title: "Sûr pour SSR & hydratation",
+        body: "Rend toujours defaultLocale sur le serveur et au premier rendu client, puis restaure localStorage ou la langue du navigateur dans useEffect.",
+      },
+      plural: {
+        title: "Pluralisation & formateurs Intl",
+        body: "Basée sur Intl.PluralRules (=0, =1) avec formatNumber et formatDate liés automatiquement à la locale active.",
+      },
+      mental: {
+        title: "Parité des clés entre langues",
+        body: "Utilisez createLocale<typeof en>() pour détecter à la compilation toute clé manquante dans vos fichiers de traduction.",
       },
       files: {
-        title: "Tient la route sur gros projets",
-        body: "Un fichier par langue, une structure qui grandit par fonctionnalité au lieu d'un dictionnaire monolithique.",
-      },
-      runtime: {
-        title: "Clés typées, runtime léger",
-        body: "Les erreurs de clé sont attrapées côté dev, tout en gardant un runtime prévisible.",
-      },
-      persist: {
-        title: "UX pratique incluse",
-        body: "Fallback locale et persistance localStorage sont déjà intégrés.",
+        title: "Évolutif par fichier de locale",
+        body: "Un fichier TS ou JSON par langue pour grandir proprement sans dictionnaire monolithique.",
       },
     },
   },
-  showcase: {
-    eyebrow: "Toute la page change",
-    title: "Un seul menu change tout le contenu.",
-    body: "Cette page tourne avec le package transle publié et six fichiers de locale reliés à une seule instance.",
-    chips: {
-      files: "6 fichiers de locale",
-      package: "test via npm",
-      state: "état partagé",
+  comparison: {
+    eyebrow: "Comparaison",
+    title: "Comment transle se positionne face aux standards.",
+    subtitle:
+      "Gardez un typage strict et un bundle minuscule sans sacrifier le lazy-loading, la pluralisation ou la sûreté SSR.",
+    colFeature: "Critère",
+    rows: {
+      bundle: {
+        label: "Taille core (gzip)",
+        transle: "~2 Ko",
+        i18next: "~14–22 Ko (+ react-i18next)",
+        reactIntl: "~18 Ko (+ formatjs)",
+      },
+      deps: {
+        label: "Dépendances runtime",
+        transle: "0",
+        i18next: "Plusieurs paquets",
+        reactIntl: "Paquets FormatJS",
+      },
+      params: {
+        label: "Typage strict des params",
+        transle: "Intégré (automatique)",
+        i18next: "Manuel / partiel",
+        reactIntl: "CLI / plugin requis",
+      },
+      lazy: {
+        label: "Chargeurs async",
+        transle: "loaders intégrés",
+        i18next: "Plugin requis",
+        reactIntl: "Câblage manuel",
+      },
+      ssr: {
+        label: "Persistance SSR sûre",
+        transle: "Intégrée (useEffect)",
+        i18next: "Plugin + config",
+        reactIntl: "Câblage manuel",
+      },
+      setup: {
+        label: "Configuration initiale",
+        transle: "1 appel · 0 plugin",
+        i18next: "Init + plugins + Provider",
+        reactIntl: "Provider + compilateur",
+      },
     },
   },
   quickstart: {
-    eyebrow: "Quickstart",
-    title: "Copiez la structure et avancez.",
+    eyebrow: "Démarrage rapide",
+    title: "Intégrez et livrez en deux minutes.",
+    tabs: {
+      lazy: "Lazy loaders (Recommandé)",
+      react: "React + SSR",
+      plural: "Params stricts, Pluriel & Parité",
+    },
     labels: {
       install: "Installation",
-      react: "React",
-      json: "Fichiers JSON",
-    },
-  },
-  featureStrip: {
-    eyebrow: "Ce que vous obtenez",
-    title: "Des fonctions runtime utiles, pas du ceremoniel.",
-    cards: {
-      fallback: {
-        title: "Fallback locale",
-        body: "Les clés manquantes peuvent revenir à une locale de secours fiable.",
-      },
-      persistence: {
-        title: "Persistance de langue",
-        body: "La langue choisie reste après reload avec persist.",
-      },
-      ai: {
-        title: "Conventions compatibles IA",
-        body: "Fichiers de locale clairs, clés typées et petite API pour des agents plus cohérents.",
-      },
     },
   },
   aiPrompt: {
-    eyebrow: "AI prompt",
-    title: "Copiez ceci pour les agents.",
+    eyebrow: "Prêt pour l'IA",
+    title: "Copiez cette règle pour votre agent.",
+    subtitle:
+      "Des conventions courtes et claires permettent aux agents de générer un code i18n typé dès le premier essai.",
     label: "transle agent prompt",
   },
+  footer: {
+    note: "Construit avec @hnamhocit/transle · Licence MIT",
+  },
   copy: {
-    idle: "Copy",
-    success: "Copied",
-    failed: "Failed",
+    idle: "Copier",
+    success: "Copié",
+    failed: "Échec",
   },
 });

@@ -13,9 +13,8 @@
     "@astrojs/sitemap": "^3.6.0",
     "@fontsource/source-code-pro": "^5.2.6",
     "@fontsource/space-grotesk": "^5.2.8",
-    "@hnamhocit/transle": "0.0.4",
+    "@hnamhocit/transle": "^0.1.0",
     "astro": "^5.14.0",
-    "motion": "^12.38.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   }

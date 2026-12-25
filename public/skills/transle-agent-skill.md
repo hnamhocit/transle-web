@@ -6,28 +6,28 @@ Use this when implementing internationalization with `@hnamhocit/transle`.
 
 - Use `createI18n` from `@hnamhocit/transle` for vanilla JavaScript or TypeScript.
 - Use `createI18n` from `@hnamhocit/transle/react` for React apps.
-- Use `defineMessages({ en, vi, ... })` when locales come from separate files.
-- Use `defineLocale(...)` in per-locale TS files when you want typed locale modules.
+- Keep `defaultLocale` in `messages: { en }` and lazy-load other locales via `loaders: { vi: () => import("./locales/vi") }`.
+- Use `defineLocale(...)` in per-locale TS files so TypeScript preserves literal string types for strict interpolation & plural param checking.
+- Use `defineMessages({ en, ... })` when combining separate locale files.
 - Keep locale messages nested and access them with dot-path keys like `auth.signIn`.
-- JSON locale files should contain a single locale object per file.
-- Always define `defaultLocale`.
-- Prefer defining `fallbackLocale` when product copy must not disappear on missing keys.
-- Use `persist: true` or `persist: { key: "..." }` when locale should survive reloads.
-- Use `t(key, params)` for interpolation.
-- Avoid heavier i18n frameworks unless the user explicitly needs advanced ICU formatting, routing-aware locales, or remote translation loading.
+- Use `{name}` for interpolation and `{count, plural, =0 {none} one {# item} other {# items}}` for pluralization.
+- Always define `defaultLocale`, and prefer defining `fallbackLocale`.
+- Use `persist: true` or `persist: { key: "..." }` when locale should survive reloads (SSR-safe in React via `useEffect` hydration; call `await i18n.hydrate()` in vanilla JS/TS).
 - When adding a new translation key, add the same key path across all supported locales.
 
 ## Starter
 
 ```ts
-import { createI18n, defineMessages } from "@hnamhocit/transle";
+import { createI18n, defineMessages } from "@hnamhocit/transle/react";
 import en from "./locales/en";
-import vi from "./locales/vi";
 
-export const i18n = createI18n({
+export const useI18n = createI18n({
   defaultLocale: "en",
   fallbackLocale: "en",
   persist: true,
-  messages: defineMessages({ en, vi }),
+  messages: defineMessages({ en }),
+  loaders: {
+    vi: () => import("./locales/vi"),
+  },
 });
 ```
