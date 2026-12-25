@@ -10,14 +10,15 @@ export default createLocale<typeof en>()({
       features: "Fonctions",
       compare: "Comparer",
       quickstart: "Démarrer",
+      benchmarks: "Benchmarks",
       ai: "IA",
     },
   },
   hero: {
     eyebrow: "i18n TypeScript strict · Zéro dépendance",
-    title: "Un i18n typé minuscule qui attrape les bugs avant le runtime.",
+    title: "Un i18n typé minuscule qui attrape les bugs avant le runtime",
     lede:
-      "Clés et variables vérifiées à la compilation, pluralisation, chargement asynchrone, formateurs Intl et persistance sûre en SSR dans ~2 Ko gzip.",
+      "Clés et variables vérifiées à la compilation, pluralisation, chargement asynchrone, formateurs Intl mis en cache et persistance SSR dans 2.26 Ko gzip.",
     badges: {
       strict: "params stricts",
       lazy: "chargeurs async",
@@ -33,13 +34,14 @@ export default createLocale<typeof en>()({
   },
   playground: {
     eyebrow: "Démo interactive",
-    title: "Testez le chargement à la demande, le pluriel et Intl.",
+    title: "Testez le chargement à la demande, le pluriel et Intl",
     subtitle:
       "Cette page utilise directement @hnamhocit/transle. Seul l'anglais est dans le bundle initial — chaque autre langue est chargée dynamiquement au clic.",
     nameLabel: "Paramètre name",
     countLabel: "Paramètre count (pluriel)",
     resultLabel: "Rendu en direct",
-    formatLabel: "formatNumber & formatDate en direct",
+    formatLabel: "Helpers Intl en direct (mis en cache)",
+    currencyLabel: "Devise (séparée de la locale)",
     codeLabel: "Appel vérifié par TypeScript",
     summary:
       "{name} a {count, plural, =0 {aucune notification non lue} one {# notification non lue} other {# notifications non lues}}",
@@ -48,7 +50,7 @@ export default createLocale<typeof en>()({
   },
   reasons: {
     eyebrow: "Pourquoi transle",
-    title: "L'essentiel en production, sans la lourdeur.",
+    title: "L'essentiel en production, sans la lourdeur",
     lede:
       "La plupart des stacks i18n sacrifient l'expérience développeur au profit de configurations lourdes. transle garde l'API minuscule et strictement typée.",
     stat: {
@@ -70,8 +72,8 @@ export default createLocale<typeof en>()({
         body: "Rend toujours defaultLocale sur le serveur et au premier rendu client, puis restaure localStorage ou la langue du navigateur dans useEffect.",
       },
       plural: {
-        title: "Pluralisation & formateurs Intl",
-        body: "Basée sur Intl.PluralRules (=0, =1) avec formatNumber et formatDate liés automatiquement à la locale active.",
+        title: "Pluralisation & Intl mis en cache",
+        body: "Intl.PluralRules (=0, =1) avec formatNumber, formatCurrency, formatDate, formatRelativeTime, formatList et formatDisplayName.",
       },
       mental: {
         title: "Parité des clés entre langues",
@@ -85,16 +87,17 @@ export default createLocale<typeof en>()({
   },
   comparison: {
     eyebrow: "Comparaison",
-    title: "Comment transle se positionne face aux standards.",
+    title: "Comment transle se positionne face aux standards",
     subtitle:
       "Gardez un typage strict et un bundle minuscule sans sacrifier le lazy-loading, la pluralisation ou la sûreté SSR.",
     colFeature: "Critère",
+    viewBenchmarks: "Voir la méthodologie & les benchmarks reproductibles →",
     rows: {
       bundle: {
         label: "Taille core (gzip)",
-        transle: "~2 Ko",
-        i18next: "~14–22 Ko (+ react-i18next)",
-        reactIntl: "~18 Ko (+ formatjs)",
+        transle: "2.26 Ko (2.36 Ko React)",
+        i18next: "13.71 Ko (15.64 Ko React)",
+        reactIntl: "15.08 Ko (17.63 Ko React)",
       },
       deps: {
         label: "Dépendances runtime",
@@ -130,7 +133,7 @@ export default createLocale<typeof en>()({
   },
   quickstart: {
     eyebrow: "Démarrage rapide",
-    title: "Intégrez et livrez en deux minutes.",
+    title: "Intégrez et livrez en deux minutes",
     tabs: {
       lazy: "Lazy loaders (Recommandé)",
       react: "React + SSR",
@@ -142,7 +145,7 @@ export default createLocale<typeof en>()({
   },
   aiPrompt: {
     eyebrow: "Prêt pour l'IA",
-    title: "Copiez cette règle pour votre agent.",
+    title: "Copiez cette règle pour votre agent",
     subtitle:
       "Des conventions courtes et claires permettent aux agents de générer un code i18n typé dès le premier essai.",
     label: "transle agent prompt",

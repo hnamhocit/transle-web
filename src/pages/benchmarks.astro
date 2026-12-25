@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BenchmarksPage from "../components/BenchmarksPage";
+---
+
+<BaseLayout
+  title="Benchmarks — transle"
+  description="Reproducible bundle size, dependency count, and runtime throughput benchmarks comparing @hnamhocit/transle, i18next, and react-intl."
+  canonical="https://transle.vercel.app/benchmarks"
+>
+  <BenchmarksPage client:load />
+</BaseLayout>

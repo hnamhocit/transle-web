@@ -10,14 +10,15 @@ export default createLocale<typeof en>()({
       features: "기능",
       compare: "비교",
       quickstart: "시작하기",
+      benchmarks: "벤치마크",
       ai: "AI",
     },
   },
   hero: {
     eyebrow: "Strict TypeScript i18n · 의존성 0",
-    title: "런타임 전에 버그를 잡는 초경량 타입 i18n.",
+    title: "런타임 전에 버그를 잡는 초경량 타입 i18n",
     lede:
-      "컴파일 타임 키·파라미터 검증, 복수형 처리, 비동기 lazy-load, Intl 포매터, SSR 안전한 persist까지 ~2 KB gzip으로 제공합니다.",
+      "컴파일 타임 키·파라미터 검증, 복수형 처리, 비동기 lazy-load, 캐시된 Intl 포매터, SSR 안전한 persist까지 2.26 KB gzip으로 제공합니다.",
     badges: {
       strict: "엄격한 파라미터 타입",
       lazy: "비동기 로더",
@@ -33,13 +34,14 @@ export default createLocale<typeof en>()({
   },
   playground: {
     eyebrow: "라이브 인터랙티브 데모",
-    title: "지연 로딩, 복수형, Intl 포맷을 직접 테스트해 보세요.",
+    title: "지연 로딩, 복수형, Intl 포맷을 직접 테스트해 보세요",
     subtitle:
       "이 페이지는 @hnamhocit/transle로 직접 동작합니다. 초기 번들에는 영어만 포함되며, 언어를 바꾸면 해당 locale 청크를 동적으로 불러옵니다.",
     nameLabel: "name 파라미터",
     countLabel: "count 파라미터 (복수형)",
     resultLabel: "렌더링 결과",
-    formatLabel: "실시간 formatNumber & formatDate",
+    formatLabel: "실시간 Intl 헬퍼 (캐시 적용)",
+    currencyLabel: "통화 (locale과 분리)",
     codeLabel: "타입 검증된 호출",
     summary:
       "{name}님에게 {count, plural, =0 {읽지 않은 알림이 없습니다} other {읽지 않은 알림이 #개 있습니다}}",
@@ -48,7 +50,7 @@ export default createLocale<typeof en>()({
   },
   reasons: {
     eyebrow: "왜 transle인가",
-    title: "프레임워크 부담 없이 실전에 필요한 기능만.",
+    title: "프레임워크 부담 없이 실전에 필요한 기능만",
     lede:
       "기존 i18n 스택은 무거운 설정과 런타임 비용을 요구합니다. transle는 API를 작게 유지하면서 엄격한 TypeScript 안전성을 제공합니다.",
     stat: {
@@ -70,8 +72,8 @@ export default createLocale<typeof en>()({
         body: "서버와 첫 하이드레이션에서는 항상 defaultLocale을 렌더링한 뒤, useEffect에서 localStorage나 브라우저 언어를 안전하게 복원합니다.",
       },
       plural: {
-        title: "복수형 및 Intl 포매터 내장",
-        body: "Intl.PluralRules와 정확 일치(=0, =1)는 물론, 현재 언어에 맞는 formatNumber와 formatDate를 기본 제공합니다.",
+        title: "복수형 및 캐시된 Intl 헬퍼",
+        body: "Intl.PluralRules(=0, =1)와 함께 formatNumber, formatCurrency, formatDate, formatRelativeTime, formatList, formatDisplayName를 기본 제공합니다.",
       },
       mental: {
         title: "언어 파일 키 동기화 검사",
@@ -85,16 +87,17 @@ export default createLocale<typeof en>()({
   },
   comparison: {
     eyebrow: "비교",
-    title: "기존 i18n 스택과 비교해 보세요.",
+    title: "기존 i18n 스택과 비교해 보세요",
     subtitle:
       "지연 로딩, 복수형, SSR 안전성을 유지하면서도 초경량 번들과 엄격한 TypeScript 경험을 제공합니다.",
     colFeature: "기능",
+    viewBenchmarks: "전체 방법론 및 재현 가능한 벤치마크 보기 →",
     rows: {
       bundle: {
         label: "코어 번들 (gzip)",
-        transle: "~2 KB",
-        i18next: "~14–22 KB (+ react-i18next)",
-        reactIntl: "~18 KB (+ formatjs)",
+        transle: "2.26 KB (2.36 KB React)",
+        i18next: "13.71 KB (15.64 KB React)",
+        reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {
         label: "런타임 의존성",
@@ -130,7 +133,7 @@ export default createLocale<typeof en>()({
   },
   quickstart: {
     eyebrow: "Quickstart",
-    title: "2분 만에 프로젝트에 적용하세요.",
+    title: "2분 만에 프로젝트에 적용하세요",
     tabs: {
       lazy: "Lazy loaders (권장)",
       react: "React + SSR",
@@ -142,7 +145,7 @@ export default createLocale<typeof en>()({
   },
   aiPrompt: {
     eyebrow: "AI 친화적",
-    title: "코딩 에이전트에 이 규칙을 붙여넣으세요.",
+    title: "코딩 에이전트에 이 규칙을 붙여넣으세요",
     subtitle:
       "명확하고 작은 규칙 덕분에 코딩 에이전트도 첫 시도부터 타입 안전한 i18n 코드를 작성합니다.",
     label: "transle agent prompt",

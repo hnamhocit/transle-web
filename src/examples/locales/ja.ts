@@ -10,14 +10,15 @@ export default createLocale<typeof en>()({
       features: "機能",
       compare: "比較",
       quickstart: "導入",
+      benchmarks: "ベンチマーク",
       ai: "AI",
     },
   },
   hero: {
     eyebrow: "Strict TypeScript i18n · 依存ゼロ",
-    title: "実行前にバグを防ぐ、超軽量な型付き i18n。",
+    title: "実行前にバグを防ぐ、超軽量な型付き i18n",
     lede:
-      "コンパイル時のキー・変数チェック、複数形処理、非同期ローダー、Intl フォーマッター、SSR 安全な persist を ~2 KB gzip で提供します。",
+      "コンパイル時のキー・変数チェック、複数形処理、非同期ローダー、キャッシュ済み Intl ヘルパー、SSR 安全な persist を 2.26 KB gzip で提供します。",
     badges: {
       strict: "厳密な変数型",
       lazy: "非同期ローダー",
@@ -33,13 +34,14 @@ export default createLocale<typeof en>()({
   },
   playground: {
     eyebrow: "ライブデモ",
-    title: "遅延読み込み・複数形・Intl フォーマットを体験。",
+    title: "遅延読み込み・複数形・Intl フォーマットを体験",
     subtitle:
       "このページ自体が @hnamhocit/transle で動いています。初期バンドルには英語のみを含め、言語切替時に各 locale チャンクを動的読み込みします。",
     nameLabel: "name パラメータ",
     countLabel: "count パラメータ (複数形)",
     resultLabel: "出力結果",
-    formatLabel: "ライブ formatNumber & formatDate",
+    formatLabel: "ライブ Intl ヘルパー (キャッシュ済)",
+    currencyLabel: "通貨 (locale と分離)",
     codeLabel: "型チェック済み呼び出し",
     summary:
       "{name} さんの未読通知は {count, plural, =0 {ありません} other {# 件です}}",
@@ -48,7 +50,7 @@ export default createLocale<typeof en>()({
   },
   reasons: {
     eyebrow: "選ばれる理由",
-    title: "本番に必要な機能だけを、軽快に。",
+    title: "本番に必要な機能だけを、軽快に",
     lede:
       "一般的な i18n スタックは設定とランタイムが重くなりがちです。transle は API を小さく保ちながら厳格な TypeScript の安全性を届けます。",
     stat: {
@@ -70,8 +72,8 @@ export default createLocale<typeof en>()({
         body: "サーバーと初回ハイドレーションでは常に defaultLocale を描画し、useEffect で安全に localStorage やブラウザ言語を復元します。",
       },
       plural: {
-        title: "複数形 & Intl フォーマット内蔵",
-        body: "Intl.PluralRules と完全一致 (=0, =1) に加え、アクティブ言語に連動する formatNumber と formatDate を備えています。",
+        title: "複数形 & キャッシュ済み Intl",
+        body: "Intl.PluralRules (=0, =1) に加え、formatNumber / formatCurrency / formatDate / formatRelativeTime / formatList / formatDisplayName を内蔵。",
       },
       mental: {
         title: "言語間のキー整合性チェック",
@@ -85,16 +87,17 @@ export default createLocale<typeof en>()({
   },
   comparison: {
     eyebrow: "比較",
-    title: "定番の i18n スタックとの違い。",
+    title: "定番の i18n スタックとの違い",
     subtitle:
       "遅延読み込み・複数形・SSR への対応を備えながら、超軽量バンドルと厳密な型チェックを両立します。",
     colFeature: "項目",
+    viewBenchmarks: "計測手法と再現可能なベンチマークを見る →",
     rows: {
       bundle: {
         label: "コアサイズ (gzip)",
-        transle: "~2 KB",
-        i18next: "~14–22 KB (+ react-i18next)",
-        reactIntl: "~18 KB (+ formatjs)",
+        transle: "2.26 KB (2.36 KB React)",
+        i18next: "13.71 KB (15.64 KB React)",
+        reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {
         label: "ランタイム依存",
@@ -130,7 +133,7 @@ export default createLocale<typeof en>()({
   },
   quickstart: {
     eyebrow: "Quickstart",
-    title: "2分で導入してリリース。",
+    title: "2分で導入してリリース",
     tabs: {
       lazy: "Lazy ローダー (推奨)",
       react: "React + SSR",
@@ -142,7 +145,7 @@ export default createLocale<typeof en>()({
   },
   aiPrompt: {
     eyebrow: "AI フレンドリー",
-    title: "コーディングエージェント用のルール。",
+    title: "コーディングエージェント用のルール",
     subtitle:
       "小さく一貫した規約により、AI エージェントも最初から型安全な i18n コードを書けます。",
     label: "transle agent prompt",

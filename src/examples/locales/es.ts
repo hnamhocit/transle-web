@@ -10,14 +10,15 @@ export default createLocale<typeof en>()({
       features: "Funciones",
       compare: "Comparar",
       quickstart: "Inicio",
+      benchmarks: "Benchmarks",
       ai: "IA",
     },
   },
   hero: {
     eyebrow: "i18n TypeScript estricto · Cero dependencias",
-    title: "i18n diminuto y tipado que detecta errores antes de ejecutar.",
+    title: "i18n diminuto y tipado que detecta errores antes de ejecutar",
     lede:
-      "Claves y parámetros validados al compilar, pluralización, carga diferida, formateadores Intl y persistencia segura en SSR en ~2 KB gzip.",
+      "Claves y parámetros validados al compilar, pluralización, carga diferida, formateadores Intl con caché y persistencia segura en SSR en 2.26 KB gzip.",
     badges: {
       strict: "params estrictos",
       lazy: "loaders async",
@@ -33,13 +34,14 @@ export default createLocale<typeof en>()({
   },
   playground: {
     eyebrow: "Demo interactiva",
-    title: "Prueba la carga diferida, pluralización y formato Intl.",
+    title: "Prueba la carga diferida, pluralización y formato Intl",
     subtitle:
       "Esta página funciona con @hnamhocit/transle. Solo inglés va en el bundle inicial — al cambiar de idioma se carga cada archivo bajo demanda.",
     nameLabel: "Parámetro name",
     countLabel: "Parámetro count (plural)",
     resultLabel: "Resultado en vivo",
-    formatLabel: "formatNumber & formatDate en vivo",
+    formatLabel: "Helpers Intl en vivo (con caché)",
+    currencyLabel: "Moneda (separada del locale)",
     codeLabel: "Llamada con tipos",
     summary:
       "{name} tiene {count, plural, =0 {ninguna notificación sin leer} one {# notificación sin leer} other {# notificaciones sin leer}}",
@@ -48,7 +50,7 @@ export default createLocale<typeof en>()({
   },
   reasons: {
     eyebrow: "Por qué transle",
-    title: "Lo esencial para producción, sin peso extra.",
+    title: "Lo esencial para producción, sin peso extra",
     lede:
       "La mayoría de librerías i18n sacrifican DX por configuraciones enormes. transle mantiene una API mínima con seguridad estricta de TypeScript.",
     stat: {
@@ -70,8 +72,8 @@ export default createLocale<typeof en>()({
         body: "Renderiza siempre defaultLocale en el servidor y primer render, luego restaura localStorage o el idioma del navegador en useEffect.",
       },
       plural: {
-        title: "Pluralización y formato Intl",
-        body: "Basada en Intl.PluralRules (=0, =1) más formatNumber y formatDate sincronizados con el idioma activo.",
+        title: "Pluralización e Intl con caché",
+        body: "Intl.PluralRules (=0, =1) junto a formatNumber, formatCurrency, formatDate, formatRelativeTime, formatList y formatDisplayName.",
       },
       mental: {
         title: "Paridad de claves entre idiomas",
@@ -85,16 +87,17 @@ export default createLocale<typeof en>()({
   },
   comparison: {
     eyebrow: "Comparación",
-    title: "Cómo se compara transle con las opciones habituales.",
+    title: "Cómo se compara transle con las opciones habituales",
     subtitle:
       "Mantén el tipado estricto y un bundle diminuto sin renunciar a carga diferida, pluralización ni seguridad SSR.",
     colFeature: "Capacidad",
+    viewBenchmarks: "Ver metodología completa y benchmarks reproducibles →",
     rows: {
       bundle: {
         label: "Bundle core (gzip)",
-        transle: "~2 KB",
-        i18next: "~14–22 KB (+ react-i18next)",
-        reactIntl: "~18 KB (+ formatjs)",
+        transle: "2.26 KB (2.36 KB React)",
+        i18next: "13.71 KB (15.64 KB React)",
+        reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {
         label: "Dependencias runtime",
@@ -130,7 +133,7 @@ export default createLocale<typeof en>()({
   },
   quickstart: {
     eyebrow: "Inicio rápido",
-    title: "Integra y publica en dos minutos.",
+    title: "Integra y publica en dos minutos",
     tabs: {
       lazy: "Lazy loaders (Recomendado)",
       react: "React + SSR",
@@ -142,7 +145,7 @@ export default createLocale<typeof en>()({
   },
   aiPrompt: {
     eyebrow: "Listo para IA",
-    title: "Copia esta regla para tu agente.",
+    title: "Copia esta regla para tu agente",
     subtitle:
       "Convenciones pequeñas y predecibles permiten que los agentes generen i18n tipado a la primera.",
     label: "transle agent prompt",

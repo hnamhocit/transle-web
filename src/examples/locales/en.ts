@@ -9,14 +9,15 @@ export default defineLocale({
       features: "Features",
       compare: "Compare",
       quickstart: "Quickstart",
+      benchmarks: "Benchmarks",
       ai: "AI",
     },
   },
   hero: {
     eyebrow: "Strict TypeScript i18n · Zero dependencies",
-    title: "Tiny typed i18n that catches bugs before runtime.",
+    title: "Tiny typed i18n that catches bugs before runtime",
     lede:
-      "Strict compile-time keys and interpolation params, ICU-style pluralization, async lazy-loaded locales, Intl formatters, and SSR-safe persistence in ~2 KB gzip.",
+      "Strict compile-time keys and interpolation params, ICU-style pluralization, async lazy-loaded locales, cached Intl formatters, and SSR-safe persistence in 2.26 KB gzip.",
     badges: {
       strict: "strict param types",
       lazy: "async loaders",
@@ -32,13 +33,14 @@ export default defineLocale({
   },
   playground: {
     eyebrow: "Live interactive demo",
-    title: "Test lazy locales, pluralization & Intl formatting.",
+    title: "Test lazy locales, pluralization & Intl formatting",
     subtitle:
       "This landing page runs on @hnamhocit/transle itself. Only English ships in the initial bundle — switching languages dynamically loads each locale chunk on demand.",
     nameLabel: "Name param",
     countLabel: "Count param (plural)",
     resultLabel: "Rendered output",
-    formatLabel: "Live formatNumber & formatDate",
+    formatLabel: "Live Intl helpers (cached)",
+    currencyLabel: "Currency (decoupled from locale)",
     codeLabel: "Type-checked call",
     summary:
       "{name} has {count, plural, =0 {no unread notifications} one {# unread notification} other {# unread notifications}}",
@@ -47,7 +49,7 @@ export default defineLocale({
   },
   reasons: {
     eyebrow: "Why transle",
-    title: "Production essentials without framework bloat.",
+    title: "Production essentials without framework bloat",
     lede:
       "Most i18n stacks trade away developer experience for heavy configs and runtime weight. transle keeps the API tiny while giving you strict TypeScript safety.",
     stat: {
@@ -69,8 +71,8 @@ export default defineLocale({
         body: "Always renders defaultLocale on the server and first hydration pass, then restores localStorage or browser locale safely in useEffect.",
       },
       plural: {
-        title: "Built-in pluralization & Intl",
-        body: "Powered by Intl.PluralRules with exact matches (=0, =1), plus formatNumber and formatDate bound to the active locale.",
+        title: "Pluralization & cached Intl",
+        body: "Intl.PluralRules (=0, =1) plus cached formatNumber, formatCurrency, formatDate, formatRelativeTime, formatList, and formatDisplayName.",
       },
       mental: {
         title: "Locale key parity",
@@ -84,16 +86,17 @@ export default defineLocale({
   },
   comparison: {
     eyebrow: "Comparison",
-    title: "How transle compares to the usual stacks.",
+    title: "How transle compares to the usual stacks",
     subtitle:
       "Keep the strict TypeScript ergonomics and tiny footprint without giving up lazy loading, pluralization, or SSR safety.",
     colFeature: "Capability",
+    viewBenchmarks: "View full methodology & reproducible benchmarks →",
     rows: {
       bundle: {
         label: "Core bundle (gzip)",
-        transle: "~2 KB",
-        i18next: "~14–22 KB (+ react-i18next)",
-        reactIntl: "~18 KB (+ formatjs)",
+        transle: "2.26 KB (2.36 KB React)",
+        i18next: "13.71 KB (15.64 KB React)",
+        reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {
         label: "Runtime dependencies",
@@ -129,7 +132,7 @@ export default defineLocale({
   },
   quickstart: {
     eyebrow: "Quickstart",
-    title: "Drop it in and ship in two minutes.",
+    title: "Drop it in and ship in two minutes",
     tabs: {
       lazy: "Lazy loaders (Recommended)",
       react: "React + SSR",
@@ -141,7 +144,7 @@ export default defineLocale({
   },
   aiPrompt: {
     eyebrow: "AI-ready",
-    title: "Paste this rule into your coding agent.",
+    title: "Paste this rule into your coding agent",
     subtitle:
       "Small, predictable conventions make coding agents generate clean, type-safe i18n on the first try.",
     label: "transle agent prompt",

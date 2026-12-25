@@ -10,14 +10,15 @@ export default createLocale<typeof en>()({
       features: "Tính năng",
       compare: "So sánh",
       quickstart: "Bắt đầu",
+      benchmarks: "Benchmarks",
       ai: "AI",
     },
   },
   hero: {
     eyebrow: "Strict TypeScript i18n · 0 dependency",
-    title: "i18n siêu nhẹ, bắt lỗi ngay lúc code.",
+    title: "i18n siêu nhẹ, bắt lỗi ngay lúc code",
     lede:
-      "Kiểm tra chặt cả tên key lẫn biến nội suy lúc biên dịch, hỗ trợ số nhiều, lazy-load từng file ngôn ngữ, format Intl và persist chuẩn SSR chỉ ~2 KB gzip.",
+      "Kiểm tra chặt cả tên key lẫn biến nội suy lúc biên dịch, hỗ trợ số nhiều, lazy-load từng file ngôn ngữ, Intl helpers có cache và persist chuẩn SSR chỉ 2.26 KB gzip.",
     badges: {
       strict: "strict biến nội suy",
       lazy: "tải động async",
@@ -33,13 +34,14 @@ export default createLocale<typeof en>()({
   },
   playground: {
     eyebrow: "Demo trực tiếp",
-    title: "Thử lazy-load, số nhiều & format Intl ngay tại đây.",
+    title: "Thử lazy-load, số nhiều & format Intl ngay tại đây",
     subtitle:
       "Trang này đang chạy trực tiếp bằng @hnamhocit/transle. Chỉ tiếng Anh nằm trong bundle ban đầu — khi bạn chọn ngôn ngữ khác, file locale mới được tải động.",
     nameLabel: "Biến name",
     countLabel: "Biến count (số nhiều)",
     resultLabel: "Kết quả hiển thị",
-    formatLabel: "Live formatNumber & formatDate",
+    formatLabel: "Live Intl helpers (đã cache)",
+    currencyLabel: "Tiền tệ (tách riêng khỏi locale)",
     codeLabel: "Lời gọi đã check type",
     summary:
       "{name} có {count, plural, =0 {không có thông báo mới} one {# thông báo chưa đọc} other {# thông báo chưa đọc}}",
@@ -48,7 +50,7 @@ export default createLocale<typeof en>()({
   },
   reasons: {
     eyebrow: "Vì sao chọn transle",
-    title: "Đủ tính năng production, không rườm rà.",
+    title: "Đủ tính năng production, không rườm rà",
     lede:
       "Nhiều thư viện i18n quá cồng kềnh về cấu hình và runtime. transle giữ API tối giản nhưng vẫn đảm bảo an toàn TypeScript ở mức cao nhất.",
     stat: {
@@ -70,8 +72,8 @@ export default createLocale<typeof en>()({
         body: "Luôn render defaultLocale ở lượt đầu trên server và client, sau đó mới đọc localStorage hoặc ngôn ngữ trình duyệt trong useEffect.",
       },
       plural: {
-        title: "Số nhiều & format Intl sẵn có",
-        body: "Dựa trên Intl.PluralRules kèm khớp chính xác (=0, =1), cộng thêm formatNumber và formatDate tự theo locale đang chọn.",
+        title: "Số nhiều & Intl helpers có cache",
+        body: "Intl.PluralRules (=0, =1) kèm formatNumber, formatCurrency, formatDate, formatRelativeTime, formatList và formatDisplayName được cache sẵn.",
       },
       mental: {
         title: "Đồng bộ key giữa các locale",
@@ -89,12 +91,13 @@ export default createLocale<typeof en>()({
     subtitle:
       "Giữ trải nghiệm TypeScript chặt chẽ và kích thước siêu nhỏ mà không phải đánh đổi lazy-load, số nhiều hay SSR.",
     colFeature: "Tính năng",
+    viewBenchmarks: "Xem phương pháp đo & benchmark chi tiết →",
     rows: {
       bundle: {
         label: "Dung lượng core (gzip)",
-        transle: "~2 KB",
-        i18next: "~14–22 KB (+ react-i18next)",
-        reactIntl: "~18 KB (+ formatjs)",
+        transle: "2.26 KB (2.36 KB React)",
+        i18next: "13.71 KB (15.64 KB React)",
+        reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {
         label: "Dependency runtime",
@@ -130,7 +133,7 @@ export default createLocale<typeof en>()({
   },
   quickstart: {
     eyebrow: "Quickstart",
-    title: "Tích hợp và chạy thật trong 2 phút.",
+    title: "Tích hợp và chạy thật trong 2 phút",
     tabs: {
       lazy: "Lazy loaders (Khuyên dùng)",
       react: "React + SSR",
@@ -142,7 +145,7 @@ export default createLocale<typeof en>()({
   },
   aiPrompt: {
     eyebrow: "Thân thiện với AI",
-    title: "Copy quy tắc này cho coding agent.",
+    title: "Copy quy tắc này cho coding agent",
     subtitle:
       "Quy ước rõ ràng và API nhỏ gọn giúp coding agent sinh code i18n chuẩn type ngay từ lần đầu.",
     label: "transle agent prompt",

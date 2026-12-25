@@ -11,9 +11,9 @@
   "dependencies": {
     "@astrojs/react": "^5.0.4",
     "@astrojs/sitemap": "^3.6.0",
-    "@fontsource/source-code-pro": "^5.2.6",
-    "@fontsource/space-grotesk": "^5.2.8",
-    "@hnamhocit/transle": "^0.1.0",
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
+    "@hnamhocit/transle": "^0.2.0",
     "astro": "^5.14.0",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
