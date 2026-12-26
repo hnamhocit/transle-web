@@ -18,7 +18,7 @@ export default createLocale<typeof en>()({
     eyebrow: "Strict TypeScript i18n · 의존성 0",
     title: "런타임 전에 버그를 잡는 초경량 타입 i18n",
     lede:
-      "컴파일 타임 키·파라미터 검증, 복수형 처리, 비동기 lazy-load, 캐시된 Intl 포매터, SSR 안전한 persist까지 2.26 KB gzip으로 제공합니다.",
+      "컴파일 타임 키·파라미터 검증, 복수형 처리, 비동기 lazy-load, 캐시된 Intl 포매터, SSR 안전한 persist까지 2.62 KB gzip으로 제공합니다.",
     badges: {
       strict: "엄격한 파라미터 타입",
       lazy: "비동기 로더",
@@ -95,8 +95,8 @@ export default createLocale<typeof en>()({
     rows: {
       bundle: {
         label: "코어 번들 (gzip)",
-        transle: "2.26 KB (2.36 KB React)",
-        i18next: "13.71 KB (15.64 KB React)",
+        transle: "2.62 KB (2.74 KB React)",
+        i18next: "16.74 KB (18.70 KB React)",
         reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {

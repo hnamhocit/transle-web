@@ -18,7 +18,7 @@ export default createLocale<typeof en>()({
     eyebrow: "i18n TypeScript strict · Zéro dépendance",
     title: "Un i18n typé minuscule qui attrape les bugs avant le runtime",
     lede:
-      "Clés et variables vérifiées à la compilation, pluralisation, chargement asynchrone, formateurs Intl mis en cache et persistance SSR dans 2.26 Ko gzip.",
+      "Clés et variables vérifiées à la compilation, pluralisation, chargement asynchrone, formateurs Intl mis en cache et persistance SSR dans 2.62 Ko gzip.",
     badges: {
       strict: "params stricts",
       lazy: "chargeurs async",
@@ -95,8 +95,8 @@ export default createLocale<typeof en>()({
     rows: {
       bundle: {
         label: "Taille core (gzip)",
-        transle: "2.26 Ko (2.36 Ko React)",
-        i18next: "13.71 Ko (15.64 Ko React)",
+        transle: "2.62 Ko (2.74 Ko React)",
+        i18next: "16.74 Ko (18.70 Ko React)",
         reactIntl: "15.08 Ko (17.63 Ko React)",
       },
       deps: {

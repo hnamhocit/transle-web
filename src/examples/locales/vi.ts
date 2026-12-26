@@ -18,7 +18,7 @@ export default createLocale<typeof en>()({
     eyebrow: "Strict TypeScript i18n · 0 dependency",
     title: "i18n siêu nhẹ, bắt lỗi ngay lúc code",
     lede:
-      "Kiểm tra chặt cả tên key lẫn biến nội suy lúc biên dịch, hỗ trợ số nhiều, lazy-load từng file ngôn ngữ, Intl helpers có cache và persist chuẩn SSR chỉ 2.26 KB gzip.",
+      "Kiểm tra chặt cả tên key lẫn biến nội suy lúc biên dịch, hỗ trợ số nhiều, lazy-load từng file ngôn ngữ, Intl helpers có cache và persist chuẩn SSR chỉ 2.62 KB gzip.",
     badges: {
       strict: "strict biến nội suy",
       lazy: "tải động async",
@@ -95,8 +95,8 @@ export default createLocale<typeof en>()({
     rows: {
       bundle: {
         label: "Dung lượng core (gzip)",
-        transle: "2.26 KB (2.36 KB React)",
-        i18next: "13.71 KB (15.64 KB React)",
+        transle: "2.62 KB (2.74 KB React)",
+        i18next: "16.74 KB (18.70 KB React)",
         reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {

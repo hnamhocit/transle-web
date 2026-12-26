@@ -18,7 +18,7 @@ export default createLocale<typeof en>()({
     eyebrow: "i18n TypeScript estricto · Cero dependencias",
     title: "i18n diminuto y tipado que detecta errores antes de ejecutar",
     lede:
-      "Claves y parámetros validados al compilar, pluralización, carga diferida, formateadores Intl con caché y persistencia segura en SSR en 2.26 KB gzip.",
+      "Claves y parámetros validados al compilar, pluralización, carga diferida, formateadores Intl con caché y persistencia segura en SSR en 2.62 KB gzip.",
     badges: {
       strict: "params estrictos",
       lazy: "loaders async",
@@ -95,8 +95,8 @@ export default createLocale<typeof en>()({
     rows: {
       bundle: {
         label: "Bundle core (gzip)",
-        transle: "2.26 KB (2.36 KB React)",
-        i18next: "13.71 KB (15.64 KB React)",
+        transle: "2.62 KB (2.74 KB React)",
+        i18next: "16.74 KB (18.70 KB React)",
         reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {

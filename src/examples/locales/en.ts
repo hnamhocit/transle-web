@@ -17,7 +17,7 @@ export default defineLocale({
     eyebrow: "Strict TypeScript i18n · Zero dependencies",
     title: "Tiny typed i18n that catches bugs before runtime",
     lede:
-      "Strict compile-time keys and interpolation params, ICU-style pluralization, async lazy-loaded locales, cached Intl formatters, and SSR-safe persistence in 2.26 KB gzip.",
+      "Strict compile-time keys and interpolation params, ICU-style pluralization, async lazy-loaded locales, cached Intl formatters, and SSR-safe persistence in 2.62 KB gzip.",
     badges: {
       strict: "strict param types",
       lazy: "async loaders",
@@ -94,8 +94,8 @@ export default defineLocale({
     rows: {
       bundle: {
         label: "Core bundle (gzip)",
-        transle: "2.26 KB (2.36 KB React)",
-        i18next: "13.71 KB (15.64 KB React)",
+        transle: "2.62 KB (2.74 KB React)",
+        i18next: "16.74 KB (18.70 KB React)",
         reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {

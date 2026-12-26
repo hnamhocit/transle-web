@@ -18,7 +18,7 @@ export default createLocale<typeof en>()({
     eyebrow: "Strict TypeScript i18n · 依存ゼロ",
     title: "実行前にバグを防ぐ、超軽量な型付き i18n",
     lede:
-      "コンパイル時のキー・変数チェック、複数形処理、非同期ローダー、キャッシュ済み Intl ヘルパー、SSR 安全な persist を 2.26 KB gzip で提供します。",
+      "コンパイル時のキー・変数チェック、複数形処理、非同期ローダー、キャッシュ済み Intl ヘルパー、SSR 安全な persist を 2.62 KB gzip で提供します。",
     badges: {
       strict: "厳密な変数型",
       lazy: "非同期ローダー",
@@ -95,8 +95,8 @@ export default createLocale<typeof en>()({
     rows: {
       bundle: {
         label: "コアサイズ (gzip)",
-        transle: "2.26 KB (2.36 KB React)",
-        i18next: "13.71 KB (15.64 KB React)",
+        transle: "2.62 KB (2.74 KB React)",
+        i18next: "16.74 KB (18.70 KB React)",
         reactIntl: "15.08 KB (17.63 KB React)",
       },
       deps: {

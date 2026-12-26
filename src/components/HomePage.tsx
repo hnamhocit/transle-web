@@ -5,7 +5,7 @@ import InViewMotion from "./InViewMotion";
 import en from "../examples/locales/en";
 
 const packageName = "@hnamhocit/transle";
-const packageVersion = "v0.2.0";
+const packageVersion = "v0.2.1";
 const installCommand = "npm install @hnamhocit/transle";
 const demoDate = new Date("2026-12-25T10:00:00Z");
 
@@ -604,7 +604,7 @@ export default function HomePage() {
             <div className="hero-top-pills hero-enter hero-enter-1">
               <p className="eyebrow">{i18n.t("hero.eyebrow")}</p>
               <div className="stat-pills">
-                <span>2.26 KB gzip</span>
+                <span>2.62 KB gzip</span>
                 <span>0 deps</span>
                 <a
                   href="https://github.com/hnamhocit/transle"
