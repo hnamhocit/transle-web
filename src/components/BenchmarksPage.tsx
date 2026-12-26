@@ -1,4 +1,15 @@
 import { useEffect, useState } from "react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import results from "../data/benchmarkResults.json";
 
 const fmtKB = (bytes: number) => `${(bytes / 1024).toFixed(2)} KB`;
@@ -38,39 +49,127 @@ type BarItem = {
   highlight?: boolean;
 };
 
+type BundleDatum = BarItem & {
+  label: string;
+  gzipKB: number;
+  rawKB: number;
+};
+
+function BundleTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: Array<{ payload: BundleDatum }>;
+}) {
+  if (!active || !payload?.length) return null;
+  const item = payload[0].payload;
+  return (
+    <div className="bench-tooltip">
+      <div className="bench-tooltip-title">
+        {item.name} {item.sub ? <span>{item.sub}</span> : null}
+      </div>
+      <div className="bench-tooltip-row">
+        <span>Gzip</span>
+        <strong>
+          {item.gzipKB.toFixed(2)} KB ({item.gzipBytes.toLocaleString("en-US")} B)
+        </strong>
+      </div>
+      <div className="bench-tooltip-row">
+        <span>Raw</span>
+        <span>
+          {item.rawKB.toFixed(2)} KB ({item.rawBytes.toLocaleString("en-US")} B)
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function OpsTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: Array<{ name?: string; value?: number; color?: string }>;
+  label?: string;
+}) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bench-tooltip">
+      <div className="bench-tooltip-title">{label}</div>
+      {payload.map((entry) => (
+        <div key={entry.name} className="bench-tooltip-row">
+          <span className="bench-tooltip-legend">
+            <span
+              className="bench-tooltip-swatch"
+              style={{ background: entry.color }}
+            />
+            {entry.name}
+          </span>
+          <strong>
+            {typeof entry.value === "number"
+              ? `${entry.value.toLocaleString("en-US")} ops/s`
+              : "—"}
+          </strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function BundleChart({ title, items }: { title: string; items: BarItem[] }) {
-  const maxBytes = Math.max(...items.map((item) => item.gzipBytes));
+  const data: BundleDatum[] = items.map((item) => ({
+    ...item,
+    label: item.name.replace("@hnamhocit/", ""),
+    gzipKB: Number((item.gzipBytes / 1024).toFixed(2)),
+    rawKB: Number((item.rawBytes / 1024).toFixed(2)),
+  }));
 
   return (
     <div className="bench-chart-card card">
       <div className="bench-chart-head">
         <h3>{title}</h3>
-        <span className="bench-unit">gzip bytes</span>
+        <span className="bench-unit">KB (gzip)</span>
       </div>
-      <div className="bench-bars">
-        {items.map((item) => {
-          const pct = Math.max(4, Math.round((item.gzipBytes / maxBytes) * 100));
-          return (
-            <div key={item.name} className="bench-bar-row">
-              <div className="bench-bar-meta">
-                <span className={`bench-bar-name${item.highlight ? " is-highlight" : ""}`}>
-                  {item.name}
-                  {item.sub ? <span className="bench-bar-sub"> {item.sub}</span> : null}
-                </span>
-                <span className="bench-bar-val">
-                  <strong>{fmtKB(item.gzipBytes)}</strong>
-                  <span className="bench-bar-raw"> ({fmtKB(item.rawBytes)} raw)</span>
-                </span>
-              </div>
-              <div className="bench-bar-track">
-                <div
-                  className={`bench-bar-fill${item.highlight ? " is-highlight" : ""}`}
-                  style={{ width: `${pct}%` }}
+      <div className="bench-chart-canvas">
+        <ResponsiveContainer width="100%" height={240}>
+          <BarChart
+            data={data}
+            layout="vertical"
+            margin={{ top: 8, right: 24, left: 8, bottom: 8 }}
+            barCategoryGap="28%"
+          >
+            <CartesianGrid stroke="#ececec" strokeDasharray="3 3" horizontal={false} />
+            <XAxis
+              type="number"
+              tick={{ fill: "#666666", fontSize: 12 }}
+              axisLine={{ stroke: "#e5e5e5" }}
+              tickLine={false}
+              unit=" KB"
+            />
+            <YAxis
+              type="category"
+              dataKey="label"
+              width={136}
+              tick={{ fill: "#171717", fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <Tooltip
+              cursor={{ fill: "rgba(0,0,0,0.035)" }}
+              content={<BundleTooltip />}
+            />
+            <Bar dataKey="gzipKB" name="Gzip size" radius={[0, 6, 6, 0]} maxBarSize={32}>
+              {data.map((entry, idx) => (
+                <Cell
+                  key={entry.name}
+                  fill={entry.highlight ? "#111111" : idx === 1 ? "#737373" : "#b8b8b8"}
                 />
-              </div>
-            </div>
-          );
-        })}
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );
@@ -165,6 +264,29 @@ export default function BenchmarksPage() {
       transle: runtime.pluralization.transle,
       i18next: runtime.pluralization.i18next,
       reactIntl: runtime.pluralization.reactIntl,
+    },
+  ];
+
+  const throughputData = throughputRows.map((row) => ({
+    scenario: row.scenario,
+    [`transle v${meta.versions.transle}`]: row.transle.opsPerSec,
+    [`i18next v${meta.versions.i18next}`]: row.i18next.opsPerSec,
+    [`@formatjs/intl v${meta.versions.formatjsIntl}`]: row.reactIntl.opsPerSec,
+  }));
+
+  const currencyChartData = [
+    {
+      name: "transle (cached)",
+      opsPerSec: runtime.currencyFormatting.transle.opsPerSec,
+      highlight: true,
+    },
+    {
+      name: "@formatjs/intl (cached)",
+      opsPerSec: runtime.currencyFormatting.reactIntl.opsPerSec,
+    },
+    {
+      name: "raw Intl (uncached)",
+      opsPerSec: runtime.currencyFormatting.uncachedIntl.opsPerSec,
     },
   ];
 
@@ -282,6 +404,102 @@ export default function BenchmarksPage() {
             <p className="eyebrow">Runtime throughput</p>
             <h2>Operations per second &amp; latency</h2>
             <p className="section-sub">{meta.methodology.runtime}</p>
+          </div>
+
+          <div className="bench-charts-grid bench-runtime-charts">
+            <div className="bench-chart-card card">
+              <div className="bench-chart-head">
+                <h3>Lookup, interpolation &amp; pluralization</h3>
+                <span className="bench-unit">ops/s (higher is better)</span>
+              </div>
+              <div className="bench-chart-canvas">
+                <ResponsiveContainer width="100%" height={280}>
+                  <BarChart
+                    data={throughputData}
+                    margin={{ top: 8, right: 16, left: 8, bottom: 8 }}
+                    barGap={4}
+                  >
+                    <CartesianGrid stroke="#ececec" strokeDasharray="3 3" vertical={false} />
+                    <XAxis
+                      dataKey="scenario"
+                      tick={{ fill: "#171717", fontSize: 12 }}
+                      axisLine={{ stroke: "#e5e5e5" }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tickFormatter={(v: number) => fmtOps(v)}
+                      tick={{ fill: "#666666", fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={56}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "rgba(0,0,0,0.035)" }}
+                      content={<OpsTooltip />}
+                    />
+                    <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
+                    <Bar
+                      dataKey={`transle v${meta.versions.transle}`}
+                      fill="#111111"
+                      radius={[4, 4, 0, 0]}
+                    />
+                    <Bar
+                      dataKey={`i18next v${meta.versions.i18next}`}
+                      fill="#737373"
+                      radius={[4, 4, 0, 0]}
+                    />
+                    <Bar
+                      dataKey={`@formatjs/intl v${meta.versions.formatjsIntl}`}
+                      fill="#b8b8b8"
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+
+            <div className="bench-chart-card card">
+              <div className="bench-chart-head">
+                <h3>Currency formatting (VND)</h3>
+                <span className="bench-unit">ops/s (higher is better)</span>
+              </div>
+              <div className="bench-chart-canvas">
+                <ResponsiveContainer width="100%" height={280}>
+                  <BarChart
+                    data={currencyChartData}
+                    margin={{ top: 8, right: 16, left: 8, bottom: 8 }}
+                    barCategoryGap="28%"
+                  >
+                    <CartesianGrid stroke="#ececec" strokeDasharray="3 3" vertical={false} />
+                    <XAxis
+                      dataKey="name"
+                      tick={{ fill: "#171717", fontSize: 12 }}
+                      axisLine={{ stroke: "#e5e5e5" }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tickFormatter={(v: number) => fmtOps(v)}
+                      tick={{ fill: "#666666", fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={56}
+                    />
+                    <Tooltip
+                      cursor={{ fill: "rgba(0,0,0,0.035)" }}
+                      content={<OpsTooltip />}
+                    />
+                    <Bar dataKey="opsPerSec" name="Throughput" radius={[4, 4, 0, 0]} maxBarSize={56}>
+                      {currencyChartData.map((entry, idx) => (
+                        <Cell
+                          key={entry.name}
+                          fill={entry.highlight ? "#111111" : idx === 1 ? "#737373" : "#b8b8b8"}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
           </div>
 
           <div className="card table-card">
